@@ -192,12 +192,7 @@
 }
 .nav-logo {
   @apply w-auto;
-  mix-blend-mode: multiply;
-  /* Lighten blue to match --logo-blue (#353daa) */
-  filter: brightness(1.4) saturate(1.2);
-}
-.dark .nav-logo {
-  filter: brightness(1.55) saturate(1.2);
+  /* No blend mode needed for white logo */
 }
 
 /* Profile banner */

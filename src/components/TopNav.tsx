@@ -1,5 +1,6 @@
 import { User, LogOut, ChevronDown, Moon, Sun, Maximize2, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import logoImage from '@/assets/white_logo.png';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,7 +30,7 @@ export function TopNav({ onLogout }: TopNavProps) {
       <div className="flex items-center space-x-3">
         <div className="nav-logo-wrap">
           <img 
-            src="/src/components/ui/image.png" 
+            src={logoImage} 
             alt="FastWin Logo" 
             className="nav-logo h-12"
           />

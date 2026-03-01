@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import logoImage from '@/assets/white_logo.png';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Eye, EyeOff, Building2 } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface LoginPageProps {
@@ -33,12 +34,16 @@ export function LoginPage({ onLogin }: LoginPageProps) {
       <div className="w-full max-w-md animate-fade-in">
         {/* Logo Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-700 to-blue-600 rounded-xl shadow-lg mb-4">
-            <Building2 className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center mb-4">
+              <img 
+                src={logoImage} 
+                alt="FastWin Logo" 
+                className="h-12 w-auto"
+              />
           </div>
-          <h1 className="text-2xl font-bold" style={{ color: 'hsl(var(--foreground))' }}>
+          {/* <h1 className="text-2xl font-bold" style={{ color: 'hsl(var(--foreground))' }}>
             {t('app.name')}
-          </h1>
+          </h1> */}
           <p className="text-sm mt-1" style={{ color: 'hsl(var(--muted-foreground))' }}>
             {t('app.tagline')}
           </p>
