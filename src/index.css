@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode colors */
+    --background: 0 0% 96%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 220 70% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 30% 95%;
+    --secondary-foreground: 220 70% 35%;
+    --muted: 220 20% 92%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 220 70% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 220 70% 35%;
+    --radius: 0.5rem;
+    
+    /* Custom colors */
+    --banner-gradient-start: #1e3a8a;
+    --banner-gradient-mid: #1e40af;
+    --banner-gradient-end: #2563eb;
+    --icon-bg: #dbeafe;
+    --icon-color: #1d4ed8;
+    --logo-blue: #353daa;
+    --footer-bg: #1e293b;
+    --footer-text: #94a3b8;
+  }
+
+  .dark {
+    /* Dark mode colors */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 224 76% 48%;
+    
+    /* Custom colors for dark mode */
+    --banner-gradient-start: #0f172a;
+    --banner-gradient-mid: #1e3a5f;
+    --banner-gradient-end: #1e40af;
+    --icon-bg: #1e3a5f;
+    --icon-color: #60a5fa;
+    --footer-bg: #020617;
+    --footer-text: #64748b;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Card hover effect */
+.card-hover {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.card-hover:hover {
+  @apply shadow-lg -translate-y-1;
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Primary blue banner gradient */
+.banner-gradient {
+  background: linear-gradient(135deg, var(--banner-gradient-start) 0%, var(--banner-gradient-mid) 50%, var(--banner-gradient-end) 100%);
+}
+
+/* Icon card styling - align from top so icons stay on same Y when label wraps */
+.icon-card {
+  @apply flex flex-col items-center justify-start gap-1 cursor-pointer transition-all duration-200 px-2 py-1 min-w-[5rem] w-[5rem];
+}
+
+.icon-card:hover {
+  @apply -translate-y-0.5;
+}
+
+.icon-card .icon-wrapper {
+  @apply w-12 h-12 rounded-lg flex items-center justify-center transition-colors duration-200 border-2;
+  border-color: hsl(var(--border));
+  background-color: transparent;
+}
+
+.icon-card:hover .icon-wrapper {
+  border-color: hsl(var(--primary) / 0.5);
+  background-color: hsl(var(--primary) / 0.08);
+}
+
+.icon-card .icon-wrapper svg {
+  @apply w-6 h-6;
+  color: var(--icon-color);
+}
+
+.icon-card .card-label {
+  @apply text-sm font-medium text-center break-words hyphens-auto;
+  color: hsl(var(--card-foreground));
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Section title */
+.section-title {
+  @apply text-lg font-semibold mb-4 flex items-center gap-2;
+  color: hsl(var(--foreground));
+}
+
+.section-title::before {
+  content: '';
+  @apply w-1 h-5 rounded-full;
+  background-color: hsl(var(--primary));
+}
+
+/* Animation for login */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Top navigation */
+.top-nav {
+  @apply h-16 flex items-center justify-between px-6 sticky top-0 z-50 border-b;
+  background-color: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+
+/* Logo: blend white into header, logo blue at #353daa (--logo-blue) */
+.nav-logo-wrap {
+  @apply inline-flex rounded;
+  background-color: hsl(var(--card));
+}
+.nav-logo {
+  @apply w-auto;
+  mix-blend-mode: multiply;
+  /* Lighten blue to match --logo-blue (#353daa) */
+  filter: brightness(1.4) saturate(1.2);
+}
+.dark .nav-logo {
+  filter: brightness(1.55) saturate(1.2);
+}
+
+/* Profile banner */
+.profile-banner {
+  @apply text-white py-8 px-8;
+  background: linear-gradient(135deg, var(--banner-gradient-start) 0%, var(--banner-gradient-mid) 50%, var(--banner-gradient-end) 100%);
+}
+
+/* Content container */
+.content-container {
+  @apply max-w-6xl mx-auto px-6 py-8;
+}
+
+/* Footer */
+.footer {
+  @apply py-1.5 px-4 mt-auto;
+  background-color: var(--footer-bg);
+}
+
+.footer-text {
+  color: var(--footer-text);
+}
+
+.footer-link {
+  @apply transition-colors duration-200;
+  color: var(--footer-text);
+}
+
+.footer-link:hover {
+  color: white;
+}
+
+/* Slide-in sheet animation */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.sheet-animate-in {
+  animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+.sheet-animate-out {
+  animation: slideOutToRight 0.3s ease-in forwards;
+}
+
+/* Dark mode transitions */
+* {
+  transition-property: background-color, border-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
